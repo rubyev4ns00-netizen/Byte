@@ -15,7 +15,10 @@ class InputHandler:
         quit_requested = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                quit_requested = True
+                exit(self)
+        #     if event.type == pygame.QUIT:
+        #  #       quit_requested = True
+        #         return (None, None, pygame.QUIT)
 
         #movement
         keys = pygame.key.get_pressed()
