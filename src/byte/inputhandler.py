@@ -11,7 +11,7 @@ class InputHandler:
     # def is_key_pressed(self, key):
     #     return key in self.keys_pressed
         return
-    def handle_input(self, pygame, x, y):
+    def handle_input(self, pygame, x, y, collision_detected):
         quit_requested = False
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -19,28 +19,33 @@ class InputHandler:
         #     if event.type == pygame.QUIT:
         #  #       quit_requested = True
         #         return (None, None, pygame.QUIT)
+        if collision_detected:
+            x = x
+            y = y
+            print("no movement")
+            return x, y
+        else:
+            #movement
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_LEFT]:
+                x = x - 5
+                print(f"left{x, y}")
+            if keys[pygame.K_RIGHT]:
+                x =  x + 5
+                print(f"right{x, y}")
+            if keys[pygame.K_UP]:
+                y = y - 5
+                print(f"up{x, y}")
+            if keys[pygame.K_DOWN]:
+                y = y + 5
+                print(f"down{x, y}")
+                
 
-        #movement
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_LEFT]:
-            x = x - 5
-            print(f"left{x, y}")
-        if keys[pygame.K_RIGHT]:
-            x =  x + 5
-            print(f"right{x, y}")
-        if keys[pygame.K_UP]:
-            y = y - 5
-            print(f"up{x, y}")
-        if keys[pygame.K_DOWN]:
-            y = y + 5
-            print(f"down{x, y}")
-            
+            mouse_pos = pygame.mouse.get_pos()
+            mouse_buttons = pygame.mouse.get_pressed(3)
+            print(f"mouse_pos: {mouse_pos}, mouse_buttons: {mouse_buttons}")
 
-        mouse_pos = pygame.mouse.get_pos()
-        mouse_buttons = pygame.mouse.get_pressed(3)
-        print(f"mouse_pos: {mouse_pos}, mouse_buttons: {mouse_buttons}")
-
-        return x, y, mouse_pos, mouse_buttons, quit_requested
+            return x, y, mouse_pos, mouse_buttons, quit_requested
 
         # event = None
         # print("handle_input got:", repr(x), repr(y))

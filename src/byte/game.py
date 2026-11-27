@@ -12,13 +12,15 @@ class Game:
         self,
         screen_size=(800,600),
         repeat=(300,30),
-        radius=5):
+        radius=5,
+        running=True):
+
 
         # These are the member variables 
         self.screen_size=screen_size
         self.repeat=repeat
         self.radius=radius
-        self.running = True
+        self.running = running
         self.x = 0
         self.y = 0
         self.spriteposx = 0
@@ -49,11 +51,11 @@ class Game:
         self.run(clock, screen)
 
     def tick(self, clock, screen):
-        result = self.inputhandler.handle_input(pygame, self.x, self.y)
+      #  result = self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
         print(result)
         self.x, self.y, self.mouse_pos, self.mouse_buttons, quit_requested = \
-        self.inputhandler.handle_input(pygame, self.x, self.y)
-        self.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy)
+        self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
+        self.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy, self.collision_detected)
         if quit_requested:
             self.running = False
         self.render(screen)
@@ -72,7 +74,6 @@ class Game:
         # clock.tick(self.framerate)
 
     def run(self, clock, screen):
-        self.running = True
         while self.running:
             self.tick(clock, screen)
 
@@ -97,7 +98,7 @@ class Game:
         screen.blit(self.block_sprite, (self.spriteposx + 100, self.spriteposy + 100))
         pygame.display.flip()
 
-    def collision_detection(self, x, y, spriteposx, spriteposy):
+    def collision_detection(self, x, y, spriteposx, spriteposy, collision_detected):
 
         block_list = [(spriteposx + 50, spriteposy + 50), (spriteposx + 100, spriteposy + 100)]
         for (block_x, block_y) in block_list:
@@ -106,7 +107,8 @@ class Game:
                     y < block_y + 32 and
                     y + 32 > block_y):
                 print("Collision detected with block at:", repr(block_x), repr(block_y))
-                return True
+                collision_detected = True
+                return collision_detected
         
         # if (x < spriteposx + 32 and
         #         x + 32 > spriteposx and
