@@ -4,6 +4,8 @@ import pygame
 from pygame import sprite
 from byte.inputhandler import InputHandler
 from pathlib import Path
+from byte.level import Level
+from byte.level_logic import LevelLogic
 
 ASSETS_DIR = Path(__file__).parent  # src/byte/
 
@@ -35,6 +37,7 @@ class Game:
         #self.levels = Level[]
         self.inputhandler = InputHandler()
         #self.renderer = Renderer()
+        self.level = Level()
         self.initialise()
 
     def initialise(self):
@@ -55,7 +58,7 @@ class Game:
         print(result)
         self.x, self.y, self.mouse_pos, self.mouse_buttons, quit_requested = \
         self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
-        self.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy, self.collision_detected)
+        self.level.level_logic.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy, self.collision_detected)
         if quit_requested:
             self.running = False
         self.render(screen)
@@ -98,17 +101,7 @@ class Game:
         screen.blit(self.block_sprite, (self.spriteposx + 100, self.spriteposy + 100))
         pygame.display.flip()
 
-    def collision_detection(self, x, y, spriteposx, spriteposy, collision_detected):
 
-        block_list = [(spriteposx + 50, spriteposy + 50), (spriteposx + 100, spriteposy + 100)]
-        for (block_x, block_y) in block_list:
-            if (x < block_x + 32 and
-                    x + 32 > block_x and
-                    y < block_y + 32 and
-                    y + 32 > block_y):
-                print("Collision detected with block at:", repr(block_x), repr(block_y))
-                collision_detected = True
-                return collision_detected
         
         # if (x < spriteposx + 32 and
         #         x + 32 > spriteposx and
