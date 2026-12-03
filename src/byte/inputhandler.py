@@ -13,21 +13,22 @@ class InputHandler:
         return
     def handle_input(self, pygame, x, y, collision_detected):
         quit_requested = False
+        result = (None, None, None, None, None)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 exit(self)
         #     if event.type == pygame.QUIT:
         #  #       quit_requested = True
         #         return (None, None, pygame.QUIT)
+
         if collision_detected:
-            x = x
-            y = y
             print("no movement")
-            return x, y
+            result = (x, y, None, None, None)
         else:
             #movement
             keys = pygame.key.get_pressed()
             if keys[pygame.K_LEFT]:
+                
                 x = x - 5
                 print(f"left{x, y}")
             if keys[pygame.K_RIGHT]:
@@ -45,8 +46,9 @@ class InputHandler:
             mouse_buttons = pygame.mouse.get_pressed(3)
             print(f"mouse_pos: {mouse_pos}, mouse_buttons: {mouse_buttons}")
 
-            return x, y, mouse_pos, mouse_buttons, quit_requested
+            result = (x, y, mouse_pos, mouse_buttons, quit_requested)
 
+        return result
         # event = None
         # print("handle_input got:", repr(x), repr(y))
         # for event in pygame.event.get():

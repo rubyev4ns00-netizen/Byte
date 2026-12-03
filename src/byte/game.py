@@ -54,13 +54,10 @@ class Game:
         self.run(clock, screen)
 
     def tick(self, clock, screen):
-      #  result = self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
-        print(result)
+#        print(f"tick x={self.x}, y={self.y}\n", self.x, self.y)
         self.x, self.y, self.mouse_pos, self.mouse_buttons, quit_requested = \
         self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
-        self.level.level_logic.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy, self.collision_detected)
-        if quit_requested:
-            self.running = False
+        self.collision_detected = self.level.level_logic.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy)
         self.render(screen)
         clock.tick(self.framerate)
             
