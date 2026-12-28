@@ -4,34 +4,39 @@ class LevelLogic:
 
         print("new level logic")
 
-    def collision_detection(self, x, y, spriteposx, spriteposy):
+    def collision_detection(self, spriteposx, spriteposy, block_list):
         block_list = [(spriteposx + 50, spriteposy + 50)]
+        return block_list
         # , (spriteposx + 100, spriteposy + 100)
 
-        left_right = False
-        up_down = False
+    #     left_right = False
+    #     up_down = False
 
-        for (block_x, block_y) in block_list: # detects collision if sprite is anywhere over
-            # (50, 50) instead of just isolating the block 
+    #     for (block_x, block_y) in block_list: # detects collision if sprite is anywhere over
+    #         # (50, 50) instead of just isolating the block 
+    def collision_detection_right(self, x, block_list):
+        for(block_x) in block_list:
             if (x < block_x + 32):
                 print("Collision detected RIGHT ")
-                right = True
-                print(right)
-                
+                return True
+
+    def collision_detection_left(self, x, block_list): 
+        for(block_x) in block_list: 
             if (x + 32 > block_x):
                 print("Collision detected LEFT ")
-                left = True
-                print(left)
+                return True
 
+    def collision_detection_up(self, y, block_list):
+        for(block_y) in block_list:
             if (y < block_y +32):
                 print("Collision detected UP ")
-                up = True
-                print(up)
+                return True
 
+    def collision_detection_down(self, y, block_list):
+        for(block_y) in block_list:
             if (y + 32 > block_y):
                 print("Collision detected DOWN ")
-                down = True
-                print(down)
+                return True
 
 
 

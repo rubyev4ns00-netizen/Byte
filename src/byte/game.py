@@ -6,6 +6,7 @@ from byte.inputhandler import InputHandler
 from pathlib import Path
 from byte.level import Level
 from byte.level_logic import LevelLogic
+from byte.component import Component
 
 ASSETS_DIR = Path(__file__).parent  # src/byte/
 
@@ -47,17 +48,20 @@ class Game:
         pygame.display.set_caption("Byte")
         repeat_pause, repeat_delay = self.repeat
         pygame.key.set_repeat(repeat_pause, repeat_delay)
-        sprite = pygame.image.load(ASSETS_DIR / "ladybug.png").convert_alpha()
-        sprite = pygame.image.load(ASSETS_DIR / "block.png").convert_alpha()
-        sprite = pygame.transform.scale(sprite, (32, 32))
+        player = Component(self.x, self.y, pygame.image.load(ASSETS_DIR / "ladybug.png").convert_alpha(), colour="blue", size=(32, 32))
+        # sprite = pygame.image.load(ASSETS_DIR / "ladybug.png").convert_alpha()
+        block = pygame.image.load(ASSETS_DIR / "block.png").convert_alpha()
+        block = pygame.transform.scale(block, (32, 32))
         clock = pygame.time.Clock()
         self.run(clock, screen)
 
     def tick(self, clock, screen):
 #        print(f"tick x={self.x}, y={self.y}\n", self.x, self.y)
-        self.x, self.y, self.mouse_pos, self.mouse_buttons, quit_requested = \
-        self.inputhandler.handle_input(pygame, self.x, self.y, self.collision_detected)
-        self.collision_detected = self.level.level_logic.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy)
+#        self.x, self.y, self.mouse_pos, self.mouse_buttons, quit_requested = \
+        x, y, mouse_pos, mouse_buttons, quit_requested = self.inputhandler.handle_input(pygame)
+        self.x += x
+        self.y += y
+#        self.collision_detected = self.level.level_logic.collision_detection(self.x, self.y, self.spriteposx, self.spriteposy)
         self.render(screen)
         clock.tick(self.framerate)
             
