@@ -1,8 +1,18 @@
+from byte import component, player
+from pygame import Rect
+from pygame import sprite
+import pygame
+
+
 class LevelLogic:
     def __init__(
         self):
 
         print("new level logic")
+    def collide(self, player, component):
+        return pygame.sprite.collide_mask(player, component) is not None
+    # def collide(self, player: Rect, component: Rect) -> bool:
+    #     return player.colliderect(component) and pygame.sprite.collide_mask(player, component)
 
     def collision_detection(self, spriteposx, spriteposy, block_list):
         block_list = [(spriteposx + 50, spriteposy + 50)]
